@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Vinyl&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Vinyl&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Vinyl&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1b1b1b">
+
+    <title>Bike Meets UK</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+<div id="homeView"></div> 
+    <!-- HEADER -->
+
+    <header class="hero">
+
+    <img src="images/banner.png"
+         alt="Bike Meets UK Banner"
+         class="hero-banner">
+</header>
+ <!-- SEARCH -->
+    <section class="search-section">
+
+        <input
+            id="search"
+            class="search-box"
+            type="text"
+            placeholder="🔍 Search meets or locations..."
+            oninput="render()">
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+
+    <section class="quick-actions">
+
+        <button class="primary-btn" onclick="openAllOnMap()">
+            🗺 View All Meets
+        </button>
+
+    </section>
+
+    <!-- ADD MEET -->
+
+    <section class="panel">
+
+        <h2>Add New Meet</h2>
+
+        <input
+            id="name"
+            type="text"
+            placeholder="Meet Name">
+
+        <input
+            id="date"
+            type="date">
+
+        <input
+            id="location"
+            type="text"
+            placeholder="Location">
+            <textarea
+    id="description" 
+    placeholder="Ride details, meeting time, route, requirements..."
+    rows="4"> </textarea>
+    <input
+  id="meetImage"
+  type="text"
+  placeholder="Photo URL (optional)">
+    <select id="meetType"> 
+
+    <option value="Ride Out">🏍 Ride Out</option>
+
+    <option value="Coffee Meet">☕ Coffee Meet</option>
+
+    <option value="Scenic Ride">🌄 Scenic Ride</option>
+
+    <option value="Bike Night">🌙 Bike Night</option>
+
+    <option value="Track Day">🏁 Track Day</option>
+
+    <option value="Charity Ride">🎗 Charity Ride</option>
+
+    <option value="Tour">🧳 Tour</option>
+
+</select>
+
+
+        <button
+            class="primary-btn"
+            onclick="addMeet()">
+
+            ➕ Add Meet
+
+        </button>
+
+    </section>
+
+    <!-- MEETS -->
+     </section> <!-- end Add Meet section -->
+
+<div id="mapView"
+     style="height:250px;"
+            margin-bottom:20px;
+            border-radius:25px;">
+</div>
+
+<section class="panel">
+
+        <h2>Upcoming & Past Meets</h2>
+
+        <div id="list"></div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Bike Meets UK</p>
+
+        <small>Version 0.9.0 • Blacktop</small>
+
+    </footer>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div id="modal" class="modal">
+
+    <div class="modal-card">
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDate"></p>
+        <p id="modalLocation"></p>
+        <p id="modalGoing"></p>
+
+        <div id="modalMap" style="width:100%;height:200px;margin-top:12px;"></div>
+
+        <button class="primary-btn" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+<div id="riderModal" class="modal">
+  <div class="modal-card">
+    <h2 id="riderName"></h2>
+    <p id="riderStats"></p>
+
+    <button onclick="closeRider()">Close</button>
+  </div>
+</div>
+</div>
+
+<script src="app.js"></script>
+<!-- FLOATING ADD BUTTON -->
+<button class="fab" onclick="document.getElementById('name').focus()">
+  +
+</button>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+
+  <button id="tab-home" class="active" onclick="switchTab('home')">
+    🏠<span>Home</span>
+  </button>
+
+  <button id="tab-map" onclick="switchTab('map')">
+    🗺️<span>Map</span>
+  </button>
+
+  <button id="tab-add" onclick="switchTab('add')">
+    ➕<span>Add</span>
+  </button>
+
+</nav>
+</body>
+</html>
